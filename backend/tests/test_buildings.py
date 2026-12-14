@@ -425,6 +425,21 @@ def client():
     app.dependency_overrides.clear()
 
 
+def test_a_workbook_over_the_size_limit_is_413_and_never_read(client, monkeypatch):
+    from app.buildings import routes
+    from app.config import Settings, get_settings
+    from app.main import app
+
+    async def in_parser(*_):
+        raise AssertionError("an oversized workbook must not reach the parser")
+
+    monkeypatch.setattr(routes, "in_parser", in_parser)
+    app.dependency_overrides[get_settings] = lambda: Settings(MAX_UPLOAD_BYTES=4)
+    response = client.post("/api/buildings", files={"file": ("AT-09.xlsx", b"12345")})
+    assert response.status_code == 413
+    assert "AT-09.xlsx is larger than the 0 MB limit" in response.json()["detail"]
+
+
 def test_replacing_an_unknown_building_is_404_before_the_parse(client, monkeypatch):
     from app.buildings import repo, routes
 
