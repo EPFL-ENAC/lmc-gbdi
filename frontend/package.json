@@ -23,7 +23,7 @@
     "vue-router": "^5.4.0"
   },
   "devDependencies": {
-    "@quasar/app-vite": "^3.10.3",
+    "@quasar/app-vite": "^3.10.4",
     "@types/node": "^26.6.5",
     "oxlint": "^1.88.0",
     "sass": "^1.105.2",
