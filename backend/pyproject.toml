@@ -9,7 +9,7 @@ dependencies = [
     "openbdf",
     "psycopg[binary]>=3.3.6",
     "pydantic-settings>=2.16.1",
-    "sqlalchemy[asyncio]>=2.1.5",
+    "sqlalchemy[asyncio]>=2.1.10",
     "sqlmodel>=0.0.48",
 ]
 
