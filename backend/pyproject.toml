@@ -7,7 +7,7 @@ dependencies = [
     "alembic>=1.20.0",
     "fastapi[standard-no-fastapi-cloud-cli]>=0.152.0",
     "openbdf",
-    "psycopg[binary]>=3.3.6",
+    "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.1",
     "sqlalchemy[asyncio]>=2.1.5",
     "sqlmodel>=0.0.48",
