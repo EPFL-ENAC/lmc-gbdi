@@ -17,6 +17,7 @@ from app.buildings.schemas import (
     DraftView,
     Rejection,
 )
+from app.config import Settings, get_settings
 from app.db import get_session
 from app.overview.schemas import Basis, Overview
 from app.overview.service import BasisUnavailable
@@ -62,6 +63,7 @@ async def upload_building(
     request: Request,
     file: UploadFile,
     session: Session,
+    settings: Annotated[Settings, Depends(get_settings)],
     draft: bool = False,
     replace: int | None = None,
 ) -> BuildingSummary:
@@ -70,6 +72,14 @@ async def upload_building(
     `replace` deletes that building once the new one is stored; it gets a new id."""
     if not (file.filename or "").lower().endswith(".xlsx"):
         raise HTTPException(415, "Upload an OpenBDF workbook (.xlsx)")
+    # The upload is on disk so far (Starlette spools it); reading it below puts
+    # all of it in memory, so refuse a file that is too large before that.
+    if (file.size or 0) > settings.MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            413,
+            f"{file.filename} is larger than the "
+            f"{settings.MAX_UPLOAD_BYTES // 1024**2} MB limit. Nothing was stored.",
+        )
     if replace is not None:
         try:  # before the parse, which takes a minute
             await repo.get_upload(session, replace)
