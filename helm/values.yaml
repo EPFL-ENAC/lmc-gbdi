@@ -60,6 +60,7 @@ ingress:
   # Workbook uploads: a COLA workbook is 10-30 MB and takes up to a minute to
   # read; TRIO (107 MB) takes over two. ingress-nginx defaults to 1 MB and 60 s;
   # other controllers ignore these. 128 MB, not more: the backend's 5 GiB.
+  # The API refuses the same size itself: MAX_UPLOAD_BYTES in backend/app/config.py.
   annotations:
     nginx.ingress.kubernetes.io/proxy-body-size: "128m"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
