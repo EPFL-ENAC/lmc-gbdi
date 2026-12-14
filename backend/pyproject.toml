@@ -5,7 +5,7 @@ license = "GPL-3.0-or-later"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "alembic>=1.20.0",
-    "fastapi[standard-no-fastapi-cloud-cli]>=0.152.0",
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.165.2",
     "openbdf",
     "psycopg[binary]>=3.3.6",
     "pydantic-settings>=2.16.1",
