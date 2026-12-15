@@ -4,7 +4,7 @@
 # (docker) updates the digest.
 # Not cgr.dev/chainguard/python: its free tags (latest, latest-dev) follow the
 # newest Python minor (3.15 today), and pyproject.toml pins 3.14.
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:4e576f566f8cc4dba371eeb9fc83e919c39287a4ef70262ae1ecf02067db224d AS builder
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:cfff18f50a493b2187d38f35387a4ba2c906ecbc9fc80c3434fdb526837ed063 AS builder
 
 # git fetches lmc-openbdf, a git dependency until it is on PyPI; builder only.
 RUN apk add --no-cache python-3.14 uv git
@@ -24,7 +24,7 @@ COPY alembic/ alembic/
 COPY app/ app/
 
 # Runtime: Python only, no uv, no pip, no git.
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:4e576f566f8cc4dba371eeb9fc83e919c39287a4ef70262ae1ecf02067db224d
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:cfff18f50a493b2187d38f35387a4ba2c906ecbc9fc80c3434fdb526837ed063
 
 RUN apk add --no-cache python-3.14
 
