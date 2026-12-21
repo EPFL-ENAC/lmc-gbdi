@@ -31,5 +31,5 @@ openbdf = { git = "https://github.com/EPFL-ENAC/lmc-openbdf", tag = "v0.1.6" }
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
 ]
