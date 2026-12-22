@@ -20,7 +20,7 @@
     "echarts": "^6.1.0",
     "quasar": "^2.36.0",
     "vue": "^3.5.47",
-    "vue-router": "^5.6.1"
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
     "@quasar/app-vite": "^3.10.4",
