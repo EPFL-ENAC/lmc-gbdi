@@ -3,7 +3,7 @@ name: gbdi
 services:
   # Same routing as the k8s Ingress: /api -> backend, everything else -> frontend.
   reverse-proxy:
-    image: traefik:v3.8.0
+    image: traefik:v3.8.2
     command:
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
